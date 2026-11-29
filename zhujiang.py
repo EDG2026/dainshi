@@ -603,6 +603,13 @@ def main():
         # 而实测 hidns/gxyd 晚高峰会掉到 0.29，反而卡。所以按档位比：
         #   流畅档（>=0.95） → 够用档（>=0.85） → 其它
         # 同一档内：组播优先（不受第三方关停影响），再比码率（同流畅下画面更好）。
+        # 关键：**组播无条件排在 HLS 前面**，不看播放比。
+        #
+        # 2026-11-29 CI 实测踩过这个坑：GitHub runner 在美国，测 gxyd/hidns
+        # （都走 Cloudflare）是 1.00，同一时刻测国内组播只有 0.75–0.85，
+        # 结果两条 HLS 挤进了清单。但广东用户实际访问这两个 HLS 是慢的
+        # （hidns 实测 0.29），而且它们是第三方中转、随时关停。
+        # 所以 CI 的测速只用来在同类型源之间排序，不用来跨类型比较。
         def _ord(r):
             pr = play_ratio(r)
             if pr >= 0.95:
@@ -611,8 +618,8 @@ def main():
                 tier = 1
             else:
                 tier = 2
-            return (tier,
-                    0 if r["kind"] == "ts" else 1,
+            return (0 if r["kind"] == "ts" else 1,
+                    tier,
                     -pr,
                     -r["mbps"],
                     0 if r["url"] in prev_urls else 1)
