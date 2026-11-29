@@ -32,8 +32,8 @@ TMP = ".probe.tmp"
 
 CHANNELS = ["广东珠江", "广东影视"]
 TARGET_PER_CH = 3
-QUOTA_1080 = 2                  # 每频道先保 2 条 1080P
-QUOTA_720 = 1                   # 再留 1 条 720P 做晚高峰备选
+QUOTA_1080 = 2                  # 每频道 2 条 1080P（两频道合计 4 条，排最前）
+QUOTA_ANY = 1                   # 每频道 1 条不看分辨率、只要流畅（合计 2 条垫后）
 MIN_HEIGHT = 720
 SAMPLE_SECONDS = 10
 N_PROBE_SEGS = 3
@@ -499,8 +499,15 @@ def render(picked, measured=None):
         rs = {r["url"]: r for r in measured.get(ch, [])}
         for u in picked.get(ch, []):
             r = rs.get(u)
-            # 频道全死沿用旧清单时没有本轮测量，放该频道末尾
-            score = quality_score(r) if r and fluent(r) else (-1, -1.0, -1)
+            # 排序口径（按暖洋 2026-11-29 要求）：
+            #   前 4 条固定给 1080P，后 2 条不看分辨率只看流畅度。
+            # 所以先按"是否 1080P"分档，档内再按实测播放比排。
+            if r and fluent(r):
+                is_hd = 1 if (r["height"] or 0) >= 1080 else 0
+                score = (is_hd, round(play_ratio(r), 2),
+                         1 if r["kind"] == "ts" else 0)
+            else:
+                score = (-1, -1.0, -1)
             rows.append((ch, u, score))
     out = ["#EXTM3U"]
     for i in range(max((len(picked.get(ch, [])) for ch in CHANNELS), default=0)):
@@ -587,28 +594,31 @@ def main():
                     0 if r["url"] in prev_urls else 1,
                     order.index(r["url"]))
 
-        # 配额制：2 条 1080P + 1 条 720P（晚高峰备选）。
-        # 理由：晚高峰组播实测掉到 0.74–0.81 播放比（必卡），此时能实时播放的
-        # 720P 才是真正能看的；但白天的 1080P 画质更好，两者都要留。
+        # 选源口径（暖洋 2026-11-29 定）：
+        #   每频道 2 条 1080P + 1 条"不管多少 P，只要流畅"。
+        #   两频道合起来 = 前 4 条 1080P + 后 2 条兜底，由 render() 逐轮交替排出。
+        # 1080P 内部按流畅度排；没有 1080P 可用时降级用流畅的其它分辨率顶上。
         ordered = sorted(scored, key=rank)
         hd = [r for r in ordered if (r["height"] or 0) >= 1080]
-        sd = [r for r in ordered if 0 < (r["height"] or 0) < 1080]
-        unk = [r for r in ordered if not (r["height"] or 0)]
+        other = [r for r in ordered if (r["height"] or 0) < 1080]
 
         chosen = hd[:QUOTA_1080]
-        chosen += sd[:QUOTA_720]
-        # 配额没满时用剩下的补（高度未知的源也在这里兜底）
-        for pool in (hd[QUOTA_1080:], sd[QUOTA_720:], unk):
-            for r in pool:
-                if len(chosen) >= TARGET_PER_CH:
-                    break
-                chosen.append(r)
+        remain = TARGET_PER_CH - len(chosen)
+        if remain > 0:
+            # 兜底位：先取非 1080P 里最流畅的；不够再用剩余 1080P 补
+            chosen += other[:min(remain, QUOTA_ANY)]
+            remain = TARGET_PER_CH - len(chosen)
+            if remain > 0:
+                chosen += hd[QUOTA_1080:QUOTA_1080 + remain]
+            remain = TARGET_PER_CH - len(chosen)
+            if remain > 0:
+                chosen += other[QUOTA_ANY:QUOTA_ANY + remain]
         chosen = chosen[:TARGET_PER_CH]
-        # 配额定了"有哪些"，这里定"谁在前"。
-        # 配额按画质挑（2×1080P + 1×720P），但排序必须回到播放能力：
-        # 晚高峰 1080P 只有 0.7x（卡），720P 是 1.00（流畅），
-        # 不重排的话播放器默认用第一条，等于每次都开那条卡的。
-        chosen.sort(key=rank)
+        # 频道内顺序：1080P 在前，同档内按流畅度
+        def _ord(r):
+            return (0 if (r["height"] or 0) >= 1080 else 1,
+                    -play_ratio(r), 0 if r["url"] in prev_urls else 1)
+        chosen.sort(key=_ord)
 
         # 本频道一条活的都没测到时，单独把旧源再探一遍。
         # 不能把整份旧清单当成"活着"直接续命：那样坏源会一直被保留。
