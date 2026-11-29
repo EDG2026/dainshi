@@ -1,50 +1,50 @@
 {
-  "last_check_utc": "2026-11-29T10:44:25Z",
+  "last_check_utc": "2026-11-29T16:49:18Z",
   "changed": true,
   "note": "updated",
   "total": 6,
   "channels": {
     "广东珠江": [
-      "http://www.3344.uk:8888/udp/239.77.0.1:5146",
-      "http://www.3344.uk:8888/udp/239.77.0.114:5146",
-      "http://61.145.188.90:50055/udp/239.77.0.1:5146"
+      "http://61.145.188.90:50055/udp/239.77.0.1:5146",
+      "http://61.145.188.90:50055/udp/239.77.0.114:5146",
+      "http://lsa.familyds.com:8188/udp/239.77.0.1:5146"
     ],
     "广东影视": [
+      "http://61.145.188.90:50055/udp/239.77.0.217:5146",
       "http://lsa.familyds.com:8188/udp/239.77.0.217:5146",
-      "http://www.3344.uk:8888/udp/239.77.0.217:5146",
-      "http://61.145.188.90:50055/udp/239.77.0.217:5146"
+      "http://www.3344.uk:8888/udp/239.77.0.217:5146"
     ]
   },
   "measured": {
     "广东珠江": [
       {
-        "url": "http://www.3344.uk:8888/udp/239.77.0.1:5146",
-        "ratio": 0.91,
-        "play": 0.912,
-        "mbps": 6.39,
-        "encoded_mbps": 7.01,
-        "height": 1080,
-        "kind": "ts",
-        "clock": "pcr",
-        "verdict": "slow"
-      },
-      {
-        "url": "http://www.3344.uk:8888/udp/239.77.0.114:5146",
-        "ratio": 0.89,
-        "play": 0.886,
-        "mbps": 5.76,
-        "encoded_mbps": 6.5,
-        "height": 1080,
-        "kind": "ts",
-        "clock": "pcr",
-        "verdict": "slow"
-      },
-      {
         "url": "http://61.145.188.90:50055/udp/239.77.0.1:5146",
+        "ratio": 0.99,
+        "play": 0.994,
+        "mbps": 7.85,
+        "encoded_mbps": 7.9,
+        "height": 1080,
+        "kind": "ts",
+        "clock": "pcr",
+        "verdict": "slow"
+      },
+      {
+        "url": "http://61.145.188.90:50055/udp/239.77.0.114:5146",
+        "ratio": 0.98,
+        "play": 0.985,
+        "mbps": 7.53,
+        "encoded_mbps": 7.65,
+        "height": 1080,
+        "kind": "ts",
+        "clock": "pcr",
+        "verdict": "slow"
+      },
+      {
+        "url": "http://lsa.familyds.com:8188/udp/239.77.0.1:5146",
         "ratio": 0.87,
-        "play": 0.867,
-        "mbps": 6.62,
-        "encoded_mbps": 7.64,
+        "play": 0.868,
+        "mbps": 3.42,
+        "encoded_mbps": 3.95,
         "height": 1080,
         "kind": "ts",
         "clock": "pcr",
@@ -53,11 +53,22 @@
     ],
     "广东影视": [
       {
-        "url": "http://lsa.familyds.com:8188/udp/239.77.0.217:5146",
+        "url": "http://61.145.188.90:50055/udp/239.77.0.217:5146",
         "ratio": 0.99,
-        "play": 0.987,
-        "mbps": 8.31,
-        "encoded_mbps": 8.41,
+        "play": 0.986,
+        "mbps": 7.7,
+        "encoded_mbps": 7.81,
+        "height": 1080,
+        "kind": "ts",
+        "clock": "pcr",
+        "verdict": "slow"
+      },
+      {
+        "url": "http://lsa.familyds.com:8188/udp/239.77.0.217:5146",
+        "ratio": 0.51,
+        "play": 0.506,
+        "mbps": 0.67,
+        "encoded_mbps": 1.33,
         "height": 1080,
         "kind": "ts",
         "clock": "pcr",
@@ -65,22 +76,11 @@
       },
       {
         "url": "http://www.3344.uk:8888/udp/239.77.0.217:5146",
-        "ratio": 0.72,
-        "play": 0.724,
-        "mbps": 2.85,
-        "encoded_mbps": 3.94,
-        "height": 1080,
-        "kind": "ts",
-        "clock": "pcr",
-        "verdict": "slow"
-      },
-      {
-        "url": "http://61.145.188.90:50055/udp/239.77.0.217:5146",
-        "ratio": 0.72,
-        "play": 0.723,
-        "mbps": 3.5,
-        "encoded_mbps": 4.85,
-        "height": 1080,
+        "ratio": 0.04,
+        "play": 0.037,
+        "mbps": 0.36,
+        "encoded_mbps": 9.94,
+        "height": 0,
         "kind": "ts",
         "clock": "pcr",
         "verdict": "slow"
