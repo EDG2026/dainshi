@@ -32,8 +32,6 @@ TMP = ".probe.tmp"
 
 CHANNELS = ["广东珠江", "广东影视"]
 TARGET_PER_CH = 3
-QUOTA_1080 = 2                  # 每频道 2 条 1080P（两频道合计 4 条，排最前）
-QUOTA_ANY = 1                   # 每频道 1 条不看分辨率、只要流畅（合计 2 条垫后）
 MIN_HEIGHT = 720
 SAMPLE_SECONDS = 10
 N_PROBE_SEGS = 3
@@ -598,27 +596,28 @@ def main():
         #   每频道 2 条 1080P + 1 条"不管多少 P，只要流畅"。
         #   两频道合起来 = 前 4 条 1080P + 后 2 条兜底，由 render() 逐轮交替排出。
         # 1080P 内部按流畅度排；没有 1080P 可用时降级用流畅的其它分辨率顶上。
-        ordered = sorted(scored, key=rank)
-        hd = [r for r in ordered if (r["height"] or 0) >= 1080]
-        other = [r for r in ordered if (r["height"] or 0) < 1080]
-
-        chosen = hd[:QUOTA_1080]
-        remain = TARGET_PER_CH - len(chosen)
-        if remain > 0:
-            # 兜底位：先取非 1080P 里最流畅的；不够再用剩余 1080P 补
-            chosen += other[:min(remain, QUOTA_ANY)]
-            remain = TARGET_PER_CH - len(chosen)
-            if remain > 0:
-                chosen += hd[QUOTA_1080:QUOTA_1080 + remain]
-            remain = TARGET_PER_CH - len(chosen)
-            if remain > 0:
-                chosen += other[QUOTA_ANY:QUOTA_ANY + remain]
-        chosen = chosen[:TARGET_PER_CH]
-        # 频道内顺序：1080P 在前，同档内按流畅度
+        # 每频道取 3 条，按实测流畅度选（2026-11-29 暖洋定：给老家父母看，能播最重要）。
+        #
+        # 排序不能直接比 play_ratio：HLS 的 ratio 是"下载速度比"，会被归一封顶到 1.00；
+        # 组播受 PCR 物理约束，最好也只有 0.99。直接比会让第三方 HLS 压过本地组播，
+        # 而实测 hidns/gxyd 晚高峰会掉到 0.29，反而卡。所以按档位比：
+        #   流畅档（>=0.95） → 够用档（>=0.85） → 其它
+        # 同一档内：组播优先（不受第三方关停影响），再比码率（同流畅下画面更好）。
         def _ord(r):
-            return (0 if (r["height"] or 0) >= 1080 else 1,
-                    -play_ratio(r), 0 if r["url"] in prev_urls else 1)
-        chosen.sort(key=_ord)
+            pr = play_ratio(r)
+            if pr >= 0.95:
+                tier = 0
+            elif pr >= FLUENT_RATIO:
+                tier = 1
+            else:
+                tier = 2
+            return (tier,
+                    0 if r["kind"] == "ts" else 1,
+                    -pr,
+                    -r["mbps"],
+                    0 if r["url"] in prev_urls else 1)
+
+        chosen = sorted(scored, key=_ord)[:TARGET_PER_CH]
 
         # 本频道一条活的都没测到时，单独把旧源再探一遍。
         # 不能把整份旧清单当成"活着"直接续命：那样坏源会一直被保留。
