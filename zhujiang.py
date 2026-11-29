@@ -52,12 +52,15 @@ MIN_STREAM_BYTES = 10000
 SOURCES = {
     "广东珠江": [
         # 组播优先： hidns 在 2026-11-13 00:00 实测连续 3 段只有 0.23–0.27 倍实时，必卡。
+        # 239.77.0.114 = 广东珠江超清（Tzwcard 官方映射 + 本机 SPS 实测 1080p/15Mbps）
+        "http://www.3344.uk:8888/udp/239.77.0.114:5146",
+        "http://www.yahao.host:4022/udp/239.77.0.114:5146",
+        "http://61.145.188.90:50055/udp/239.77.0.114:5146",
+        "http://lsa.familyds.com:8188/udp/239.77.0.114:5146",
         "http://www.3344.uk:8888/udp/239.77.0.1:5146",
         "http://www.yahao.host:4022/udp/239.77.0.1:5146",
         "http://61.145.188.90:50055/udp/239.77.0.1:5146",
         "http://lsa.familyds.com:8188/udp/239.77.0.1:5146",
-        # 荔枝网 720P 转发：晚高峰组播掉到 0.7x 时它仍是 1.00，顶位用
-        "http://tv.8610000.cn:555/gdtv/gdtv.php?id=44",
         # HLS 只作异地/组播失效时的备用，不再排第一
         "https://gxyd.484947.xyz/PLTV/77777777/224/3221225717/index.m3u8"
         "?servicetype=1&&IASHttpSessionId=RR778520250111113355399717&ispcode=1108",
@@ -70,12 +73,17 @@ SOURCES = {
         "http://www.yahao.host:4022/udp/239.77.0.217:5146",
         "http://61.145.188.90:50055/udp/239.77.0.217:5146",
         "http://lsa.familyds.com:8188/udp/239.77.0.217:5146",
-        # 荔枝网 720P 转发，窗口期随机可用，放最后当惊喜
-        "http://tv.8610000.cn:555/gdtv/gdtv.php?id=53",
     ],
 }
+# 荔枝网/第三方中转一律不用：实测播几分就断（带时效签名 + 窗口期随机）。
+# 用黑名单而不是只删条目，防止以后又被人加回来。
+BLOCKED_HOSTS = ("8610000.cn", "gdtv.cn", "grtn.cn", "pupulive")
+def _blocked(u):
+    low = u.lower()
+    return any(h in low for h in BLOCKED_HOSTS)
+
 # 防串台：每个频道只认自己列出的地址
-ALLOWED = {ch: list(v) for ch, v in SOURCES.items()}
+ALLOWED = {ch: [u for u in v if not _blocked(u)] for ch, v in SOURCES.items()}
 
 
 # ---------------------------------------------------------------- 基础工具
@@ -403,6 +411,7 @@ def read_current():
     with io.open(OUTPUT, "r", encoding="utf-8") as f:
         raw = f.read()
     cur = {ch: [] for ch in CHANNELS}
+    # 黑名单在入口就拦掉，避免荔枝网从历史清单里流进来
     ch = None
     for ln in raw.splitlines():
         s = ln.strip()
@@ -412,7 +421,8 @@ def read_current():
             name = s.rsplit(",", 1)[-1].strip()
             ch = name if name in CHANNELS else None
         elif s.startswith("http") and ch:
-            cur[ch].append(s)
+            if not _blocked(s):
+                cur[ch].append(s)
             ch = None
     return cur, raw
 
@@ -605,7 +615,7 @@ def main():
         if not chosen:
             old_live = []
             for u in prev.get(ch, []):
-                if u not in ALLOWED[ch]:
+                if u not in ALLOWED[ch] or _blocked(u):
                     continue
                 print("  RETRY 本轮无活源，单独复测旧源  %s" % u)
                 r = probe(u)
@@ -653,9 +663,12 @@ def main():
         if picked.get(ch):
             final[ch] = picked[ch]
         elif prev.get(ch):
-            final[ch] = prev[ch]
+            # 沿用旧清单也要过黑名单：旧文件里可能还留着荔枝网，
+            # 不过滤的话它会在频道全死那一轮被重新写回去。
+            kept = [u for u in prev[ch] if not _blocked(u)]
+            final[ch] = kept
             print("\n[KEEP] %s 本轮无活源，沿用上一轮 %d 条旧清单"
-                  % (ch, len(prev[ch])))
+                  "（过滤黑名单后剩 %d 条）" % (ch, len(prev[ch]), len(kept)))
         else:
             final[ch] = []
     picked = final
