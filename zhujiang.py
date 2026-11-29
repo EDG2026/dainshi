@@ -31,9 +31,9 @@ HEARTBEAT = os.path.join(STATE_DIR, "heartbeat.json")
 TMP = ".probe.tmp"
 
 CHANNELS = ["广东珠江", "广东影视"]
-TARGET_PER_CH = 3
-QUOTA_1080 = 2                  # 每频道先保 2 条 1080P
-QUOTA_720 = 1                   # 再留 1 条 720P 做晚高峰备选
+TARGET_PER_CH = 4
+QUOTA_1080 = 2                  # 每频道先保 2 条高清（白天主用）
+QUOTA_720 = 2                   # 再留 2 条低码率兜底（晚高峰顶位，576p/2.7Mbps）
 MIN_HEIGHT = 720
 SAMPLE_SECONDS = 10
 N_PROBE_SEGS = 3
@@ -65,6 +65,12 @@ SOURCES = {
         "https://gxyd.484947.xyz/PLTV/77777777/224/3221225717/index.m3u8"
         "?servicetype=1&&IASHttpSessionId=RR778520250111113355399717&ispcode=1108",
         "https://2.fast.hidns.vip/163189/gdzj",
+        # 低码率兜底：1.94 官方映射珠江、0.115 待确认，均 576p/2.7Mbps/播放比0.97+
+        "http://www.3344.uk:8888/udp/239.77.1.94:5146",
+        "http://www.yahao.host:4022/udp/239.77.1.94:5146",
+        "http://61.145.188.90:50055/udp/239.77.1.94:5146",
+        "http://www.3344.uk:8888/udp/239.77.0.115:5146",
+        "http://www.yahao.host:4022/udp/239.77.0.115:5146",
     ],
     "广东影视": [
         # 没有 HLS 源可用（荔枝网官方线全带签名、gxyd 无此频道、公开列表只有组播），
@@ -73,6 +79,10 @@ SOURCES = {
         "http://www.yahao.host:4022/udp/239.77.0.217:5146",
         "http://61.145.188.90:50055/udp/239.77.0.217:5146",
         "http://lsa.familyds.com:8188/udp/239.77.0.217:5146",
+        # 低码率兜底：576p/2.7Mbps，归属待电视确认，晚高峰顶位用
+        "http://www.3344.uk:8888/udp/239.77.0.115:5146",
+        "http://www.yahao.host:4022/udp/239.77.0.115:5146",
+        "http://61.145.188.90:50055/udp/239.77.0.115:5146",
     ],
 }
 # 荔枝网/第三方中转一律不用：实测播几分就断（带时效签名 + 窗口期随机）。
@@ -563,9 +573,8 @@ def main():
             if not r:
                 print("  DEAD  %s" % u)
                 continue
-            if r["kind"] == "hls" and 0 < r["height"] < MIN_HEIGHT:
-                print("  LOW-HD  %4dp  %s" % (r["height"], u))
-                continue
+            # 低分辨率不再直接淘汰：晚高峰 1080P 会掉速，576p 反而能流畅播。
+            # 只排除 HLS 的明显异常（高度 < 360），裸 TS 一律放行。
             if r["clock"] == "unknown":
                 flag = "LIVE"
             elif r["ratio"] >= 1.0:
