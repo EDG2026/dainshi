@@ -1,12 +1,12 @@
 {
-  "last_check_utc": "2026-11-28T16:42:17Z",
-  "changed": false,
-  "note": "no change",
+  "last_check_utc": "2026-11-29T06:11:48Z",
+  "changed": true,
+  "note": "updated",
   "total": 6,
   "channels": {
     "广东珠江": [
       "http://www.yahao.host:4022/udp/239.77.0.1:5146",
-      "http://lsa.familyds.com:8188/udp/239.77.0.1:5146",
+      "http://www.3344.uk:8888/udp/239.77.0.1:5146",
       "http://tv.8610000.cn:555/gdtv/gdtv.php?id=44"
     ],
     "广东影视": [
@@ -20,20 +20,20 @@
       {
         "url": "http://www.yahao.host:4022/udp/239.77.0.1:5146",
         "ratio": 0.99,
-        "play": 0.992,
-        "mbps": 8.35,
-        "encoded_mbps": 8.41,
+        "play": 0.99,
+        "mbps": 7.13,
+        "encoded_mbps": 7.21,
         "height": 1080,
         "kind": "ts",
         "clock": "pcr",
         "verdict": "slow"
       },
       {
-        "url": "http://lsa.familyds.com:8188/udp/239.77.0.1:5146",
+        "url": "http://www.3344.uk:8888/udp/239.77.0.1:5146",
         "ratio": 0.99,
-        "play": 0.988,
-        "mbps": 8.2,
-        "encoded_mbps": 8.3,
+        "play": 0.994,
+        "mbps": 7.22,
+        "encoded_mbps": 7.26,
         "height": 1080,
         "kind": "ts",
         "clock": "pcr",
@@ -41,7 +41,7 @@
       },
       {
         "url": "http://tv.8610000.cn:555/gdtv/gdtv.php?id=44",
-        "ratio": 6.06,
+        "ratio": 6.97,
         "play": 1.0,
         "mbps": 1.71,
         "encoded_mbps": 0,
@@ -54,10 +54,10 @@
     "广东影视": [
       {
         "url": "http://www.yahao.host:4022/udp/239.77.0.217:5146",
-        "ratio": 0.97,
-        "play": 0.97,
-        "mbps": 8.13,
-        "encoded_mbps": 8.38,
+        "ratio": 0.99,
+        "play": 0.994,
+        "mbps": 7.25,
+        "encoded_mbps": 7.29,
         "height": 1080,
         "kind": "ts",
         "clock": "pcr",
@@ -65,10 +65,10 @@
       },
       {
         "url": "http://www.3344.uk:8888/udp/239.77.0.217:5146",
-        "ratio": 0.99,
+        "ratio": 1.0,
         "play": 0.995,
-        "mbps": 8.42,
-        "encoded_mbps": 8.46,
+        "mbps": 7.21,
+        "encoded_mbps": 7.24,
         "height": 1080,
         "kind": "ts",
         "clock": "pcr",
@@ -76,7 +76,7 @@
       },
       {
         "url": "http://tv.8610000.cn:555/gdtv/gdtv.php?id=53",
-        "ratio": 6.22,
+        "ratio": 4.81,
         "play": 1.0,
         "mbps": 1.39,
         "encoded_mbps": 0,
