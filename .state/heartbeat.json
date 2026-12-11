@@ -1,13 +1,13 @@
 {
-  "last_check_utc": "2026-12-10T13:34:53Z",
+  "last_check_utc": "2026-12-11T08:00:18Z",
   "changed": true,
   "note": "updated",
   "total": 6,
   "channels": {
     "广东珠江": [
-      "http://www.yahao.host:4022/udp/239.77.0.1:5146",
-      "http://www.yahao.host:4022/udp/239.77.0.114:5146",
-      "http://lsa.familyds.com:8188/udp/239.77.0.1:5146"
+      "http://lsa.familyds.com:8188/udp/239.77.0.1:5146",
+      "http://lsa.familyds.com:8188/udp/239.77.0.114:5146",
+      "http://www.yahao.host:4022/udp/239.77.0.1:5146"
     ],
     "广东影视": [
       "http://www.yahao.host:4022/udp/239.77.0.217:5146",
@@ -18,33 +18,33 @@
   "measured": {
     "广东珠江": [
       {
-        "url": "http://www.yahao.host:4022/udp/239.77.0.1:5146",
-        "ratio": 1.0,
-        "play": 0.995,
-        "mbps": 8.27,
-        "encoded_mbps": 8.31,
-        "height": 1080,
-        "kind": "ts",
-        "clock": "pcr",
-        "verdict": "slow"
-      },
-      {
-        "url": "http://www.yahao.host:4022/udp/239.77.0.114:5146",
-        "ratio": 0.99,
-        "play": 0.992,
-        "mbps": 9.92,
-        "encoded_mbps": 10.0,
-        "height": 1080,
-        "kind": "ts",
-        "clock": "pcr",
-        "verdict": "slow"
-      },
-      {
         "url": "http://lsa.familyds.com:8188/udp/239.77.0.1:5146",
         "ratio": 0.93,
-        "play": 0.928,
-        "mbps": 4.02,
-        "encoded_mbps": 4.33,
+        "play": 0.93,
+        "mbps": 3.93,
+        "encoded_mbps": 4.22,
+        "height": 1080,
+        "kind": "ts",
+        "clock": "pcr",
+        "verdict": "slow"
+      },
+      {
+        "url": "http://lsa.familyds.com:8188/udp/239.77.0.114:5146",
+        "ratio": 0.91,
+        "play": 0.91,
+        "mbps": 1.81,
+        "encoded_mbps": 1.99,
+        "height": 0,
+        "kind": "ts",
+        "clock": "pcr",
+        "verdict": "slow"
+      },
+      {
+        "url": "http://www.yahao.host:4022/udp/239.77.0.1:5146",
+        "ratio": 0.88,
+        "play": 0.88,
+        "mbps": 3.09,
+        "encoded_mbps": 3.51,
         "height": 1080,
         "kind": "ts",
         "clock": "pcr",
@@ -54,21 +54,21 @@
     "广东影视": [
       {
         "url": "http://www.yahao.host:4022/udp/239.77.0.217:5146",
-        "ratio": 0.99,
-        "play": 0.992,
-        "mbps": 8.29,
-        "encoded_mbps": 8.35,
-        "height": 1080,
+        "ratio": 0.71,
+        "play": 0.708,
+        "mbps": 1.2,
+        "encoded_mbps": 1.7,
+        "height": 0,
         "kind": "ts",
         "clock": "pcr",
         "verdict": "slow"
       },
       {
         "url": "http://lsa.familyds.com:8188/udp/239.77.0.217:5146",
-        "ratio": 0.9,
-        "play": 0.904,
-        "mbps": 3.96,
-        "encoded_mbps": 4.38,
+        "ratio": 0.46,
+        "play": 0.456,
+        "mbps": 0.85,
+        "encoded_mbps": 1.86,
         "height": 1080,
         "kind": "ts",
         "clock": "pcr",
@@ -76,11 +76,11 @@
       },
       {
         "url": "http://61.145.188.90:50055/udp/239.77.0.217:5146",
-        "ratio": 0.05,
-        "play": 0.051,
-        "mbps": 0.48,
-        "encoded_mbps": 9.49,
-        "height": 0,
+        "ratio": 0.04,
+        "play": 0.041,
+        "mbps": 0.42,
+        "encoded_mbps": 10.2,
+        "height": 1080,
         "kind": "ts",
         "clock": "pcr",
         "verdict": "slow"
