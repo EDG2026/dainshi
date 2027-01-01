@@ -1,12 +1,12 @@
 {
-  "last_check_utc": "2026-12-31T16:06:09Z",
+  "last_check_utc": "2027-01-01T05:51:53Z",
   "changed": true,
   "note": "updated",
   "total": 5,
   "channels": {
     "广东珠江": [
-      "http://lsa.familyds.com:8188/udp/239.77.0.1:5146",
       "http://lsa.familyds.com:8188/udp/239.77.0.114:5146",
+      "http://lsa.familyds.com:8188/udp/239.77.0.1:5146",
       "http://61.145.188.90:50055/udp/239.77.0.1:5146"
     ],
     "广东影视": [
@@ -17,23 +17,23 @@
   "measured": {
     "广东珠江": [
       {
-        "url": "http://lsa.familyds.com:8188/udp/239.77.0.1:5146",
-        "ratio": 0.92,
-        "play": 0.922,
-        "mbps": 3.92,
-        "encoded_mbps": 4.25,
+        "url": "http://lsa.familyds.com:8188/udp/239.77.0.114:5146",
+        "ratio": 0.72,
+        "play": 0.717,
+        "mbps": 1.99,
+        "encoded_mbps": 2.78,
         "height": 1080,
         "kind": "ts",
         "clock": "pcr",
         "verdict": "slow"
       },
       {
-        "url": "http://lsa.familyds.com:8188/udp/239.77.0.114:5146",
-        "ratio": 0.92,
-        "play": 0.915,
-        "mbps": 4.01,
-        "encoded_mbps": 4.38,
-        "height": 1080,
+        "url": "http://lsa.familyds.com:8188/udp/239.77.0.1:5146",
+        "ratio": 0.05,
+        "play": 0.051,
+        "mbps": 0.48,
+        "encoded_mbps": 9.44,
+        "height": 0,
         "kind": "ts",
         "clock": "pcr",
         "verdict": "slow"
@@ -41,9 +41,9 @@
       {
         "url": "http://61.145.188.90:50055/udp/239.77.0.1:5146",
         "ratio": 0.04,
-        "play": 0.044,
-        "mbps": 0.44,
-        "encoded_mbps": 9.97,
+        "play": 0.041,
+        "mbps": 0.39,
+        "encoded_mbps": 9.45,
         "height": 1080,
         "kind": "ts",
         "clock": "pcr",
@@ -53,10 +53,10 @@
     "广东影视": [
       {
         "url": "http://lsa.familyds.com:8188/udp/239.77.0.217:5146",
-        "ratio": 0.83,
-        "play": 0.833,
-        "mbps": 3.64,
-        "encoded_mbps": 4.36,
+        "ratio": 0.29,
+        "play": 0.294,
+        "mbps": 0.79,
+        "encoded_mbps": 2.68,
         "height": 1080,
         "kind": "ts",
         "clock": "pcr",
@@ -64,10 +64,10 @@
       },
       {
         "url": "http://61.145.188.90:50055/udp/239.77.0.217:5146",
-        "ratio": 0.04,
-        "play": 0.04,
-        "mbps": 0.38,
-        "encoded_mbps": 9.57,
+        "ratio": 0.05,
+        "play": 0.048,
+        "mbps": 0.47,
+        "encoded_mbps": 9.76,
         "height": 0,
         "kind": "ts",
         "clock": "pcr",
